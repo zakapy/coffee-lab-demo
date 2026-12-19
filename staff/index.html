@@ -75,12 +75,12 @@ function tableState(n){
 }
 function mapSvg(){
   let s=`<svg viewBox="0 0 360 372" role="img" aria-label="План зала">
-  <path d="M50 8H322V246H354V364H6V246H50Z" fill="#fbfcf7" stroke="#17302a44" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M50 8V176M50 226V246" stroke="#17302a44" stroke-width="2.2" fill="none"/>
-  <path d="M50 176V226" stroke="#fbfcf7" stroke-width="5"/>
-  <path d="M30 176H50M30 226H50" stroke="#1f3d36" stroke-width="2.4" stroke-linecap="round"/>
-  <text x="18" y="205" text-anchor="middle" transform="rotate(-90 18 205)" style="font:400 11px var(--sans);fill:#1f3d36;letter-spacing:.2em">ВХОД</text>
-  <path d="M26 201h20m-6-5 6 5-6 5" stroke="#1f3d36" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  <path d="M50 8H322V246H354V364H6V246H50Z" fill="#fffaf3" stroke="#3b141d44" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M50 8V176M50 226V246" stroke="#3b141d44" stroke-width="2.2" fill="none"/>
+  <path d="M50 176V226" stroke="#fffaf3" stroke-width="5"/>
+  <path d="M30 176H50M30 226H50" stroke="#4b121f" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="18" y="205" text-anchor="middle" transform="rotate(-90 18 205)" style="font:400 11px var(--sans);fill:#4b121f;letter-spacing:.2em">ВХОД</text>
+  <path d="M26 201h20m-6-5 6 5-6 5" stroke="#4b121f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   TABLES.forEach(t=>{
     const st=tableState(t.n),sel=selTable==t.n;
     s+=`<g class="tb s-${st.s} ${sel?'sel':''}" onclick="selT(${t.n})" role="button" aria-label="Стол ${t.n}">`+
@@ -176,7 +176,7 @@ function paint(){
   root.innerHTML=`<div class="wrap">
   <div class="top"><div class="logo">Coffee Lab<small>бариста · ${esc(me.name)}, ${esc(me.role)}</small></div><div style="display:flex;gap:10px;align-items:center"><span class="chip">${all} в работе</span></div></div>
   <div class="cols"><div>
-    <div class="map">${mapSvg()}<div class="legend"><span><i style="background:#f3d3cd"></i>новый</span><span><i style="background:#f8e5b8"></i>готовится</span><span><i style="background:#d5ebdb"></i>готов</span><span><i style="background:#f3efe4"></i>свободен</span></div></div>
+    <div class="map">${mapSvg()}<div class="legend"><span><i style="background:#f3d3cd"></i>новый</span><span><i style="background:#f8e5b8"></i>готовится</span><span><i style="background:#d5ebdb"></i>готов</span><span><i style="background:#f4e8da"></i>свободен</span></div></div>
     ${breaksCard()}
   </div><div>
     <div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Заказы${selTable?' · стол '+selTable:''}</h2>${selTable?`<button class="btn sm o" onclick="selTable=null;paint()">Показать все</button>`:''}</div>

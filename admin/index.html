@@ -47,7 +47,7 @@ function setupView(){
     <p class="mu">1. Откройте Google Authenticator (или другое приложение для кодов). 2. Нажмите «+», затем «Сканировать QR-код».</p>
     <div class="qrbox">${qrSvgOf(uri,5)}</div>
     <p class="mu">Если сканировать нельзя, введите ключ вручную:</p><div class="secret">${flow.setup.secret.match(/.{1,4}/g).join(' ')}</div>
-    <label class="l" style="color:#f3efe4bb">Код из приложения</label><input type="text" id="sc" class="code6" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+    <label class="l" style="color:#f4e8dabb">Код из приложения</label><input type="text" id="sc" class="code6" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
     ${flow.err?`<div class="err">${flow.err}</div>`:''}<button class="btn full" ${flow.busy?'disabled':''}>Подтвердить</button></form>`);
   }
   if(flow.step=='setup3')return loginShell(`<h1>Резервные коды</h1><p class="mu">Сохраните их в надёжном месте. Каждый код подходит один раз, если не будет доступа к телефону. Больше они показаны не будут.</p>
@@ -77,13 +77,13 @@ function loginView(){
   if(flow.step=='code')return loginShell(`<form onsubmit="return doCode(event)"><h1>Код подтверждения</h1><p class="mu" style="margin-bottom:14px">Введите 6 цифр из Google Authenticator. Или один из резервных кодов (8 цифр).</p>
   <input type="text" id="cd" class="code6" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="000000" required ${left?'disabled':''}>
   ${flow.err?`<div class="err">${flow.err}</div>`:''}${left?`<div class="err">Слишком много попыток. Подождите ${left} с.</div>`:''}
-  <button class="btn full" ${flow.busy||left?'disabled':''}>${flow.busy?'Проверяем…':'Войти'}</button><button type="button" class="btn full" style="background:none;color:#f3efe4bb;margin-top:0" onclick="flow.step='login';flow.pending=null;flow.err='';render()">Назад</button></form>`);
+  <button class="btn full" ${flow.busy||left?'disabled':''}>${flow.busy?'Проверяем…':'Войти'}</button><button type="button" class="btn full" style="background:none;color:#f4e8dabb;margin-top:0" onclick="flow.step='login';flow.pending=null;flow.err='';render()">Назад</button></form>`);
   loginShell(`<form onsubmit="return doLogin(event)"><h1>Управление</h1><p class="mu" style="margin-bottom:16px">Вход для владельца. Нужны логин, пароль и код из приложения.</p>
   <input type="text" id="lg" autocomplete="username" placeholder="Логин" autocapitalize="off" required ${left?'disabled':''}>
   <input type="password" id="pw" autocomplete="current-password" placeholder="Пароль" required ${left?'disabled':''}>
   ${flow.err?`<div class="err">${flow.err}</div>`:''}${left?`<div class="err">Слишком много попыток. Подождите ${left} с.</div>`:''}
   <button class="btn full" ${flow.busy||left?'disabled':''}>${flow.busy?'Проверяем…':'Далее'}</button></form>
-  <p class="mu" style="margin-top:22px;font-size:12.5px">Забыли доступ? В боевой версии он восстанавливается через резервные коды и поддержку. ${flow.resetAsk?`<br><br>Демо: удалить доступ владельца и настроить заново? <a href="#" style="color:#ffb3a6" onclick="resetAdmin();return false">Да, удалить</a> · <a href="#" style="color:#f3efe4" onclick="flow.resetAsk=false;render();return false">Отмена</a>`:`<a href="#" style="color:#f3efe4" onclick="flow.resetAsk=true;render();return false">Сбросить (только демо)</a>`}</p>`);
+  <p class="mu" style="margin-top:22px;font-size:12.5px">Забыли доступ? В боевой версии он восстанавливается через резервные коды и поддержку. ${flow.resetAsk?`<br><br>Демо: удалить доступ владельца и настроить заново? <a href="#" style="color:#ffb3a6" onclick="resetAdmin();return false">Да, удалить</a> · <a href="#" style="color:#f4e8da" onclick="flow.resetAsk=false;render();return false">Отмена</a>`:`<a href="#" style="color:#f4e8da" onclick="flow.resetAsk=true;render();return false">Сбросить (только демо)</a>`}</p>`);
 }
 function resetAdmin(){mut(x=>{x.admin=null});lockReset('admin');flow={step:'setup1',err:'',busy:false,setup:null,pending:null,tries:0,codes:null,resetAsk:false};render()}
 async function doLogin(e){

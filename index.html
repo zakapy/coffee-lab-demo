@@ -6,12 +6,14 @@
 <title>Coffee Lab — демо</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
+@font-face{font-family:Unbounded;src:url(fonts/Unbounded.ttf) format("truetype");font-weight:200 900}
+@font-face{font-family:Evolventa;src:url(fonts/Evolventa-Regular.woff) format("woff")}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--g:#1f3d36;--gd:#142b26;--cream:#f3efe4;--rose:#a9d3c2}
-html,body{height:100%;background:var(--gd);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--cream)}
+:root{--g:#4b121f;--gd:#37090f;--cream:#f4e8da;--rose:#e9b8b0}
+html,body{height:100%;background:var(--gd);font-family:Evolventa,system-ui,sans-serif;color:var(--cream)}
 body{display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--gd);border-bottom:1px solid #ffffff1a;flex-wrap:wrap}
-.brand{font-family:Georgia,serif;font-size:20px;margin-right:6px}
+.brand{font-family:Unbounded,Georgia,serif;font-weight:200;text-transform:uppercase;font-size:18px;margin-right:6px}
 .brand small{display:block;font:11px system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 nav{display:flex;gap:4px;background:#ffffff12;padding:4px;border-radius:30px}
 nav button{border:0;background:none;color:inherit;padding:9px 18px;border-radius:26px;font-size:15px;cursor:pointer;opacity:.75}
@@ -20,10 +22,10 @@ nav button.on{background:var(--cream);color:var(--gd);opacity:1}
 .hint{font-size:13px;opacity:.65;max-width:420px;line-height:1.35}
 .reset{border:1px solid #ffffff44;background:none;color:inherit;border-radius:26px;padding:8px 16px;font-size:14px;cursor:pointer}
 .reset:hover{background:#ffffff14}
-main{flex:1;min-height:0;position:relative;background:#0e1f1b}
-iframe{border:0;display:none;background:#f3efe4}
+main{flex:1;min-height:0;position:relative;background:#2a0a11}
+iframe{border:0;display:none;background:#f4e8da}
 main[data-v=guest] #f-guest,main[data-v=staff] #f-staff,main[data-v=admin] #f-admin{display:block;width:100%;height:100%}
-main[data-v=guest]{background:radial-gradient(80% 80% at 50% 0%,#2f5a4f,#0e1f1b)}
+main[data-v=guest]{background:radial-gradient(80% 80% at 50% 0%,#6b2433,#2a0a11)}
 main[data-v=guest] #f-guest{width:480px;max-width:100%;margin:0 auto;background:none}
 main[data-v=all]{display:grid;grid-template-columns:480px 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px}
 main[data-v=all] iframe{display:block;width:100%;height:100%;border-radius:16px}
