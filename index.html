@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Lab — демо</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#1f3d36;--gd:#142b26;--cream:#f3efe4;--rose:#a9d3c2}
+html,body{height:100%;background:var(--gd);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--cream)}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--gd);border-bottom:1px solid #ffffff1a;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:20px;margin-right:6px}
+.brand small{display:block;font:11px system-ui;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+nav{display:flex;gap:4px;background:#ffffff12;padding:4px;border-radius:30px}
+nav button{border:0;background:none;color:inherit;padding:9px 18px;border-radius:26px;font-size:15px;cursor:pointer;opacity:.75}
+nav button.on{background:var(--cream);color:var(--gd);opacity:1}
+.sp{flex:1}
+.hint{font-size:13px;opacity:.65;max-width:420px;line-height:1.35}
+.reset{border:1px solid #ffffff44;background:none;color:inherit;border-radius:26px;padding:8px 16px;font-size:14px;cursor:pointer}
+.reset:hover{background:#ffffff14}
+main{flex:1;min-height:0;position:relative;background:#0e1f1b}
+iframe{border:0;display:none;background:#f3efe4}
+main[data-v=guest] #f-guest,main[data-v=staff] #f-staff,main[data-v=admin] #f-admin{display:block;width:100%;height:100%}
+main[data-v=guest]{background:radial-gradient(80% 80% at 50% 0%,#2f5a4f,#0e1f1b)}
+main[data-v=guest] #f-guest{width:480px;max-width:100%;margin:0 auto;background:none}
+main[data-v=all]{display:grid;grid-template-columns:480px 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px}
+main[data-v=all] iframe{display:block;width:100%;height:100%;border-radius:16px}
+main[data-v=all] #f-guest{grid-row:1/3;background:none}
+@media(min-width:1700px){main[data-v=all]{grid-template-columns:480px 1fr 1fr;grid-template-rows:1fr}main[data-v=all] #f-guest{grid-row:auto}}
+@media(max-width:900px){#allbtn,.hint{display:none}header{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Coffee Lab<small>демо-версия</small></div>
+  <nav id="nav">
+    <button data-v="guest">Гость</button>
+    <button data-v="staff">Бариста</button>
+    <button data-v="admin">Администратор</button>
+    <button data-v="all" id="allbtn">Все вместе</button>
+  </nav>
+  <div class="hint">Оформите заказ в «Гость» — он сразу появится у бариста, а статистика обновится у администратора.</div>
+  <div class="sp"></div>
+  <button class="reset" id="reset">Сбросить демо</button>
+</header>
+<main id="m">
+  <iframe id="f-guest" src="guest/" title="Гостевое приложение"></iframe>
+  <iframe id="f-staff" src="staff/" title="Бариста"></iframe>
+  <iframe id="f-admin" src="admin/" title="Администратор"></iframe>
+</main>
+<script>
+const m=document.getElementById('m'),btns=[...document.querySelectorAll('#nav button')];
+function show(v){m.dataset.v=v;btns.forEach(b=>b.classList.toggle('on',b.dataset.v==v));try{sessionStorage.setItem('demoView',v)}catch(e){};history.replaceState(null,'','#'+v)}
+btns.forEach(b=>b.onclick=()=>show(b.dataset.v));
+const h=location.hash.slice(1);
+show(['guest','staff','admin','all'].includes(h)?h:(innerWidth>1200?'all':'guest'));
+document.getElementById('reset').onclick=()=>{
+  if(!confirm('Вернуть демо-данные к исходным?'))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('bezpovoda_')||k.startsWith('bz_')).forEach(k=>localStorage.removeItem(k));
+  try{sessionStorage.clear()}catch(e){}
+  document.querySelectorAll('iframe').forEach(f=>f.contentWindow.location.reload());
+};
+</script>
+</body>
+</html>
